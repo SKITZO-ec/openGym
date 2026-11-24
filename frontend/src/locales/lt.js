@@ -1015,7 +1015,7 @@ export default {
   "Put them on their days": "Sudėti į jų dienas",
   "Replaces only the days named in the file.": "Pakeičia tik faile nurodytas dienas.",
   "{0} day scheduled": "Suplanuota {0} diena",
-  "{0} days scheduled": "Suplanuota dienų: {0}",
+  "{0} days scheduled": { one: "Suplanuota {0} diena", few: "Suplanuotos {0} dienos", many: "Suplanuota {0} dienos", other: "Suplanuota {0} dienų" },
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "Pasirinkimas įsimenamas kaip kitas pratimo pavadinimas, tad kitas importas jį irgi ras.",
   "All dates": "Visos datos",
