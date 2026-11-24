@@ -516,6 +516,33 @@ Excluded on purpose and permanently: **display name and user id, passkey and cre
 material, push subscriptions, invite data, theme and appearance settings, and every other
 profile's everything.**
 
+## Goal playbooks
+
+When the intake goal is **Build muscle** (`muscle`) or **Get stronger** (`strength`), the Coach
+reads a short playbook for that goal, plus notes on biomechanics, after its usual rules. Every
+other goal gets exactly the prompt it had before.
+
+- The playbooks are plain markdown in `api/coach/knowledge/` (`hypertrophy.md`, `strength.md`,
+  `biomechanics.md`), each with the studies its rules come from under **Sources**. Edit them
+  there, then run `node scripts/build-coach-assets.mjs` to regenerate
+  `api/coach/core/knowledge.js`; CI fails if the two drift apart.
+- They go into the system part of the prompt, which stays the same for every job with the same
+  task and goal, so a local model's prefix cache still holds. A debrief gets none.
+- The progression engine still sets every load. A playbook shapes the plan: which lifts lead,
+  sets, rep targets, rest and the progression policy.
+
+Some of it is enforced, not only asked for (`api/coach/core/goal-rules.js`). The first two
+exercises done for reps in each routine are its main lifts:
+
+| Goal | Main lifts | Every other rep exercise |
+| --- | --- | --- |
+| `muscle` | 5 to 15 reps, policy `double`, `triple`, `steady` or `linear` | at least 5 reps |
+| `strength` | 1 to 8 reps, policy `linear`, `greyskull`, `undulating` or `steady` | no rule |
+
+A plan, or a review change to reps or a policy, that breaks one of these goes back to the model
+once with the reason, like any other validator error. Weekly volume per muscle stays advice in
+the playbook: the validator only knows eleven body parts, too coarse to refuse a plan over.
+
 ## Bodyweight and per-side work
 
 Upstream v1.2.4 taught the app that a push-up carries no load and a lunge is logged as a total

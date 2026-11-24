@@ -14,6 +14,7 @@
  * model verbatim for the one repair round (FR-48) — and a list of six problems produces a
  * better second attempt than the first of them does.
  */
+import { checkGoalPlan, checkGoalChange } from './goal-rules.js';
 import { libraryHas, libraryName, equipmentAllows, isDumbbellLift, machineAllows } from './library.js';
 
 // A catalogue exercise the person's equipment does not reach, and that was not in the library
@@ -302,6 +303,9 @@ export function validatePlan(data, ctx = {}) {
   if (isInt(want, 1, 7) && Object.keys(week).length !== want) {
     errors.push(`the week schedules ${Object.keys(week).length} days but ${want} were asked for`);
   }
+
+  // The goal's hard rules (core/goal-rules.js): main lifts in the goal's rep range and policy.
+  errors.push(...checkGoalPlan(routines, ctx.goal || null));
 
   if (errors.length) return fail(errors);
   return {
@@ -740,6 +744,13 @@ export function validateReview(data, plan, ctx = {}) {
   if (routinesAfter > MAX_ROUTINES && routinesAfter > routines.size) {
     errors.push(`the plan would end up with more than the ${MAX_ROUTINES} routines allowed`);
   }
+
+  // A change that would break the goal's main-lift rules is refused like a plan would be.
+  kept.forEach(ch => {
+    if (ch.type === 'reps' || ch.type === 'routine-prog' || ch.type === 'exercise-prog') {
+      errors.push(...checkGoalChange(ch, routines.get(ch.target.routineId), ctx.goal || null));
+    }
+  });
 
   if (errors.length) return fail([...errors, ...dropped]);
 
