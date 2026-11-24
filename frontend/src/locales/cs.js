@@ -1010,6 +1010,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'Nejsou v knihovně, proto se přidají jako vlastní cviky',
   'Nothing new to import': 'Nic nového k importu',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "Soubor není platný JSON. Hledejte chybějící uvozovku nebo čárku navíc. Nic se neimportovalo.",
   "Nothing was imported. {0}": "Nic se neimportovalo. {0}",
   "Put them on their days": "Dát je na jejich dny",
   "Replaces only the days named in the file.": "Nahradí jen dny uvedené v souboru.",

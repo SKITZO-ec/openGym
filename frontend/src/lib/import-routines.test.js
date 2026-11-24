@@ -1,7 +1,8 @@
 /* Our own routines file (lib/import-apps.js parseOpenGymRoutines): routines written by hand or by
  * an AI, exercises named the way people name them, read through the same matcher, review screen
  * and merge as the other apps' plans. A malformed file is refused whole, with where it broke. */
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, afterEach } from 'vitest'
+import { _setLangState } from './i18n-core.js'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { parseImportFile, mergeImportedRoutines, ROUTINES_MAX, OPENGYM_ROUTINES } from './import-apps.js'
@@ -170,5 +171,26 @@ describe('the documented example', () => {
     expect(p.routines.routines).toHaveLength(4)
     expect(p.routines.unmatchedNames).toEqual([])
     expect(p.routines.routines.map(r => r.day)).toEqual([1, 2, 4, 5])
+  })
+})
+
+describe('names in the app language and broken JSON', () => {
+  afterEach(() => _setLangState('en', null, null, null))
+
+  it('a name in the app language matches its catalogue exercise', () => {
+    _setLangState('es', {}, null, { '0025': 'press de banca con barra', '0043': 'sentadilla completa con barra' })
+    const p = read(file([{ name: 'Press de banca con barra', reps: 6 }, { name: 'Sentadilla completa con barra', reps: 5 }]))
+    expect(p.routines.routines[0].ex.map(e => e.id)).toEqual(['0025', '0043'])
+    expect(p.routines.unmatchedNames).toEqual([])
+  })
+
+  it('accents and case do not matter', () => {
+    _setLangState('es', {}, null, { '0025': 'press de banca con barra' })
+    expect(firstEx(one({ name: 'PRESS DE BANCA CON BARRA', reps: 6 })).id).toBe('0025')
+  })
+
+  it('JSON that does not parse says so instead of blaming the columns', () => {
+    const p = read('{ "opengym_routines": 1, "routines": [ { "name": "A", "exercises": [] }, ] ')
+    expect(p.error).toBe('json')
   })
 })

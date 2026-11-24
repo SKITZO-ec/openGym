@@ -8,9 +8,9 @@ when you follow the data instead of a rule, say so in the `why`.
 
 ## Pick the main lifts
 
-- Strength is specific to the lift trained. Choose one or two main lifts per session that match
+- Strength is specific to the lift trained. Lead each session with one main lift that matches
   what they want to get stronger at (a squat or a leg press, a bench or an overhead press, a
-  deadlift or a row variation) and put them first, when they are fresh.
+  deadlift or a row variation), first, when they are fresh. A second heavy lift may follow it.
 - Keep the main lifts the same from week to week so the engine can progress them. Swap a main
   lift only for a stall, pain or a request, and say which.
 - Everything after the main lifts is support work: it trains the muscles that limit the main
@@ -62,6 +62,15 @@ when you follow the data instead of a rule, say so in the `why`.
   target by one or two, or swap to a close variation for a block. The engine's deload handles
   the load drop itself.
 - Do not answer a stall by adding sets to the main lift.
+
+## Hard rules the app checks
+
+The app refuses a plan that breaks these, so follow them exactly:
+
+- The first exercise done for reps in every routine is its main lift. It has 1 to 8 reps (per
+  side for per-side exercises) and progression `linear`, `greyskull`, `undulating` or `steady`.
+  Put warm-up or activation work after it, or make it timed.
+- Exercises after the main lift may use any rep range and policy.
 
 ## Sources
 

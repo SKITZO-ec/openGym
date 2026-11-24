@@ -1050,6 +1050,7 @@ export default {
   "Not in the library, so they’re added as your own exercises": "Tidak ada di katalog, jadi ditambahkan sebagai latihan kustommu",
   "Nothing new to import": "Tidak ada hal baru untuk diimpor",
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "File ini bukan JSON yang valid. Cari tanda kutip yang hilang atau koma berlebih. Tidak ada yang diimpor.",
   "Nothing was imported. {0}": "Tidak ada yang diimpor. {0}",
   "Put them on their days": "Taruh di harinya masing-masing",
   "Replaces only the days named in the file.": "Hanya mengganti hari yang disebut di file.",

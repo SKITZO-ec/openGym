@@ -3,7 +3,7 @@
  * a load-driven policy. The validator refuses what breaks them, so the one repair round fixes it. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkGoalPlan, checkGoalChange } from '../coach/core/goal-rules.js';
+import { checkGoalPlan, checkGoalReview } from '../coach/core/goal-rules.js';
 import { validatePlan, validateReview } from '../coach/core/validate.js';
 
 const r = (ex, prog = 'linear') => ({ id: 'r1', name: 'A', prog, ex });
@@ -44,23 +44,59 @@ test('timed and cardio entries do not take a main slot', () => {
 });
 
 test('the routine policy applies when the exercise has none', () => {
-  assert.equal(checkGoalPlan([r([e('0025', 5), e('0027', 5)], 'double')], 'strength').length, 2);
+  assert.equal(checkGoalPlan([r([e('0025', 5), e('0027', 5)], 'double')], 'strength').length, 1);
 });
 
 test('no goal means no rules', () => {
   assert.deepEqual(checkGoalPlan([r([e('0025', 30)])], null), []);
 });
 
+const ch = (type, target, after) => ({ type, target, after });
+
 test('a review change that breaks a main lift is refused', () => {
-  const routine = r([e('0025', 5), e('0027', 5)]);
-  assert.equal(checkGoalChange({ type: 'reps', target: { routineId: 'r1', exId: '0025' }, after: 15 }, routine, 'strength').length, 1);
-  assert.deepEqual(checkGoalChange({ type: 'reps', target: { routineId: 'r1', exId: '0025' }, after: 3 }, routine, 'strength'), []);
+  const routines = [r([e('0025', 5), e('0027', 5)])];
+  assert.equal(checkGoalReview(routines, [ch('reps', { routineId: 'r1', exId: '0025' }, 15)], 'strength').length, 1);
+  assert.deepEqual(checkGoalReview(routines, [ch('reps', { routineId: 'r1', exId: '0025' }, 3)], 'strength'), []);
 });
 
 test('a routine-prog change is checked against that routine', () => {
-  const routine = r([e('0025', 5), e('0027', 5)]);
-  assert.ok(checkGoalChange({ type: 'routine-prog', target: { routineId: 'r1' }, after: 'double' }, routine, 'strength').length > 0);
-  assert.deepEqual(checkGoalChange({ type: 'exercise-prog', target: { routineId: 'r1', exId: '0025' }, after: 'undulating' }, routine, 'strength'), []);
+  const routines = [r([e('0025', 5), e('0027', 5)])];
+  assert.ok(checkGoalReview(routines, [ch('routine-prog', { routineId: 'r1' }, 'double')], 'strength').length > 0);
+  assert.deepEqual(checkGoalReview(routines, [ch('exercise-prog', { routineId: 'r1', exId: '0025' }, 'undulating')], 'strength'), []);
+});
+
+test('changes that fix a main lift together pass, each judged with the other applied', () => {
+  const routines = [r([e('0025', 10, 'double'), e('0027', 5)])];
+  const fix = [ch('reps', { routineId: 'r1', exId: '0025' }, 5), ch('exercise-prog', { routineId: 'r1', exId: '0025' }, 'linear')];
+  assert.deepEqual(checkGoalReview(routines, fix, 'strength'), []);
+});
+
+test('a violation the plan already had and the answer did not cause is not held against it', () => {
+  const routines = [r([e('0025', 8), e('0027', 10), e('0100', 3)])];
+  assert.deepEqual(checkGoalReview(routines, [ch('routine-prog', { routineId: 'r1' }, 'double')], 'muscle'), []);
+});
+
+test('reorder, swap, add-exercise and add-routine cannot put a non-conforming main lift in', () => {
+  const routines = [r([e('0025', 5), e('0027', 5), e('0100', 15, 'double')])];
+  assert.ok(checkGoalReview(routines, [ch('reorder', { routineId: 'r1' }, ['0100', '0025', '0027'])], 'strength').length > 0);
+  assert.ok(checkGoalReview(routines, [ch('swap-exercise', { routineId: 'r1', exId: '0025' }, { id: '0043', reps: 15 })], 'strength').length > 0);
+  assert.ok(checkGoalReview(routines, [ch('add-exercise', { routineId: 'r1' }, { id: '0043', sets: 3, reps: 15, prog: 'double', position: 0 })], 'strength').length > 0);
+  assert.ok(checkGoalReview(routines, [ch('add-routine', {}, { name: 'B', ex: [{ id: '0043', sets: 3, mode: 'reps', reps: 15, prog: 'double' }] })], 'strength').length > 0);
+});
+
+test('a low repsMin breaks the muscle floor even when reps is high enough', () => {
+  const routines = [r([e('0025', 8), e('0027', 10), e('0100', 12)])];
+  assert.equal(checkGoalReview(routines, [ch('repsMin', { routineId: 'r1', exId: '0100' }, 3)], 'muscle').length, 1);
+});
+
+test('per-side exercises are judged per side', () => {
+  const side = { id: '0410', mode: 'reps', reps: 20, side: true };
+  assert.deepEqual(checkGoalPlan([r([e('0025', 8), side])], 'muscle'), []);
+  assert.deepEqual(checkGoalPlan([r([{ ...side, reps: 10 }, e('0027', 10)])], 'strength'), []);
+});
+
+test('a strength day is one heavy main lift, then support work in any range', () => {
+  assert.deepEqual(checkGoalPlan([r([e('0025', 5), e('0085', 10, 'double')])], 'strength'), []);
 });
 
 const plan = reps => ({

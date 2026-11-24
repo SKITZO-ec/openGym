@@ -1049,6 +1049,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'লাইব্রেরিতে নেই, তাই আপনার নিজের ব্যায়াম হিসেবে যোগ হয়েছে',
   'Nothing new to import': 'ইমপোর্ট করার মতো নতুন কিছু নেই',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "ফাইলটি বৈধ JSON নয়। কোনো উদ্ধৃতিচিহ্ন বাদ পড়েছে বা বাড়তি কমা আছে কিনা দেখুন। কিছুই ইমপোর্ট হয়নি।",
   "Nothing was imported. {0}": "কিছুই ইমপোর্ট হয়নি। {0}",
   "Put them on their days": "এগুলো তাদের দিনে রাখুন",
   "Replaces only the days named in the file.": "শুধু ফাইলে উল্লেখ করা দিনগুলো বদলায়।",

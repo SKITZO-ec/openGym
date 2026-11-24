@@ -963,6 +963,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'लाइब्रेरी में नहीं हैं, इसलिए आपके अपने व्यायाम के रूप में जोड़े गए',
   'Nothing new to import': 'आयात करने को कुछ नया नहीं',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "यह फ़ाइल मान्य JSON नहीं है। कोई छूटा हुआ उद्धरण चिह्न या अतिरिक्त कॉमा देखें। कुछ भी इम्पोर्ट नहीं हुआ।",
   "Nothing was imported. {0}": "कुछ भी इम्पोर्ट नहीं हुआ। {0}",
   "Put them on their days": "इन्हें इनके दिनों पर रखें",
   "Replaces only the days named in the file.": "सिर्फ़ फ़ाइल में दिए गए दिन बदलते हैं।",

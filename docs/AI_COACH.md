@@ -531,16 +531,18 @@ other goal gets exactly the prompt it had before.
 - The progression engine still sets every load. A playbook shapes the plan: which lifts lead,
   sets, rep targets, rest and the progression policy.
 
-Some of it is enforced, not only asked for (`api/coach/core/goal-rules.js`). The first two
-exercises done for reps in each routine are its main lifts:
+Some of it is enforced, not only asked for (`api/coach/core/goal-rules.js`), and the playbooks
+state these rules word for word:
 
 | Goal | Main lifts | Every other rep exercise |
 | --- | --- | --- |
-| `muscle` | 5 to 15 reps, policy `double`, `triple`, `steady` or `linear` | at least 5 reps |
-| `strength` | 1 to 8 reps, policy `linear`, `greyskull`, `undulating` or `steady` | no rule |
+| `muscle` | the first two rep exercises of each routine: 5 to 15 reps, policy `double`, `triple`, `steady` or `linear` | at least 5 reps |
+| `strength` | the first rep exercise of each routine: 1 to 8 reps, policy `linear`, `greyskull`, `undulating` or `steady` | no rule |
 
-A plan, or a review change to reps or a policy, that breaks one of these goes back to the model
-once with the reason, like any other validator error. Weekly volume per muscle stays advice in
+Per-side exercises count reps per side. A plan that breaks one of these goes back to the model
+once with the reason, like any other validator error. A review is judged on the plan as it would
+be with all its changes applied, and only for what those changes break: a rule the plan already
+broke, and the review left alone, does not refuse it. Weekly volume per muscle stays advice in
 the playbook: the validator only knows eleven body parts, too coarse to refuse a plan over.
 
 ## Bodyweight and per-side work

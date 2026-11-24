@@ -1103,6 +1103,7 @@ export const PT_BR_OVERRIDES = {
   '{0} days already have data here and will be left alone.': '{0} dias já têm dados aqui e não serão alterados.',
   'Not in the library, so they’re added as your own exercises': 'Não estão na biblioteca, então foram adicionados como exercícios próprios',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "Esse arquivo não é um JSON válido. Procure uma aspa faltando ou uma vírgula sobrando. Nada foi importado.",
   "Nothing was imported. {0}": "Nada foi importado. {0}",
   "Put them on their days": "Colocar nos dias delas",
   "Replaces only the days named in the file.": "Substitui só os dias citados no arquivo.",

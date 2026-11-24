@@ -206,11 +206,14 @@ A full four-day example is in [examples/rutinas-ejemplo.json](examples/rutinas-e
 | `exercises[].prog` | no | the progression rule (`linear`, `double`, `triple`, …); a rep range with none gets `double` |
 | `exercises[].note` | no | a cue shown under the exercise during the workout |
 
+- Names can be in English or in the app's language, spelled as the library shows them ("Press de banca
+  con barra" with the app in Spanish); accents and capitals don't matter.
 - A name the library doesn't know becomes one of your own exercises, and the summary lists it,
   so you can pick the right one under **Check and choose** before you import. Nothing is dropped.
 - There are no weights. The progression rule sets them from your first session.
 - If any routine names a day, the summary offers **Put them on their days**. It's off by default
   and replaces only the days the file names; the rest of your week stays as it is.
+- A file that isn't valid JSON (often a missing quote or an extra comma) is refused with that reason.
 - A mistake in the file (no reps, an unknown id, a day that isn't a day) refuses the whole file
   and says which routine and exercise, so nothing is half imported. Importing the same file
   twice adds nothing the second time.

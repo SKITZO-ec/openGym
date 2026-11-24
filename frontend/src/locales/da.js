@@ -1046,6 +1046,7 @@ export default {
   "Not in the library, so they’re added as your own exercises": "Ikke i biblioteket, så de tilføjes som dine egne øvelser",
   "Nothing new to import": "Intet nyt at importere",
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "Filen er ikke gyldig JSON. Se efter et manglende anførselstegn eller et komma for meget. Intet blev importeret.",
   "Nothing was imported. {0}": "Intet blev importeret. {0}",
   "Put them on their days": "Sæt dem på deres dage",
   "Replaces only the days named in the file.": "Erstatter kun de dage, filen nævner.",

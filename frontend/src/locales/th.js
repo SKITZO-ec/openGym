@@ -966,6 +966,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'ไม่มีในคลังท่า จึงเพิ่มเป็นท่าของคุณเอง',
   'Nothing new to import': 'ไม่มีอะไรใหม่ให้นำเข้า',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "ไฟล์นี้ไม่ใช่ JSON ที่ถูกต้อง ลองหาเครื่องหมายคำพูดที่ขาดหายหรือจุลภาคที่เกินมา ไม่ได้นำเข้าอะไรเลย",
   "Nothing was imported. {0}": "ไม่ได้นำเข้าอะไรเลย {0}",
   "Put them on their days": "จัดลงในวันของแต่ละรายการ",
   "Replaces only the days named in the file.": "แทนที่เฉพาะวันที่ระบุในไฟล์",

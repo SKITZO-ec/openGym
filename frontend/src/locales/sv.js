@@ -983,6 +983,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'Finns inte i biblioteket, så de läggs till som egna övningar',
   'Nothing new to import': 'Inget nytt att importera',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "Filen är inte giltig JSON. Leta efter ett saknat citattecken eller ett extra kommatecken. Inget importerades.",
   "Nothing was imported. {0}": "Inget importerades. {0}",
   "Put them on their days": "Lägg dem på sina dagar",
   "Replaces only the days named in the file.": "Ersätter bara de dagar som filen nämner.",

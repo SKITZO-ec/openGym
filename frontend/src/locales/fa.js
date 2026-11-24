@@ -835,6 +835,7 @@ export default {
   "Not in the library, so they’re added as your own exercises": "در کتابخانه نیست، بنابراین آنها به عنوان تمرین‌های خودتان اضافه می‌شوند",
   "Nothing new to import": "چیز جدیدی برای وارد کردن نیست",
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "این فایل JSON معتبر نیست. دنبال یک گیومهٔ جاافتاده یا ویرگول اضافه بگرد. چیزی وارد نشد.",
   "Nothing was imported. {0}": "چیزی وارد نشد. {0}",
   "Put them on their days": "در روزهای خودشان بگذار",
   "Replaces only the days named in the file.": "فقط روزهایی که در فایل آمده جایگزین می‌شوند.",

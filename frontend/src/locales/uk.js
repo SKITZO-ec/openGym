@@ -791,6 +791,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'Немає в бібліотеці, тож додано як власні вправи',
   'Nothing new to import': 'Нема чого імпортувати',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "Файл не є коректним JSON. Перевірте, чи немає пропущених лапок або зайвої коми. Нічого не імпортовано.",
   "Nothing was imported. {0}": "Нічого не імпортовано. {0}",
   "Put them on their days": "Поставити на їхні дні",
   "Replaces only the days named in the file.": "Замінює лише дні, названі у файлі.",

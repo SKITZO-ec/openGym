@@ -953,6 +953,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'Нет в библиотеке, поэтому добавлены как свои упражнения',
   'Nothing new to import': 'Нечего импортировать',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "Файл не является корректным JSON. Проверьте, нет ли пропущенной кавычки или лишней запятой. Ничего не импортировано.",
   "Nothing was imported. {0}": "Ничего не импортировано. {0}",
   "Put them on their days": "Поставить на их дни",
   "Replaces only the days named in the file.": "Заменяет только дни, указанные в файле.",

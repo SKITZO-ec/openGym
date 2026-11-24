@@ -963,6 +963,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'Brak w bibliotece, więc dodane jako własne ćwiczenia',
   'Nothing new to import': 'Brak nowych danych do importu',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "Ten plik nie jest poprawnym JSON. Poszukaj brakującego cudzysłowu lub zbędnego przecinka. Nic nie zaimportowano.",
   "Nothing was imported. {0}": "Nic nie zaimportowano. {0}",
   "Put them on their days": "Ustaw je na ich dni",
   "Replaces only the days named in the file.": "Zastępuje tylko dni wymienione w pliku.",

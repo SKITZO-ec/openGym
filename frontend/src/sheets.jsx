@@ -729,6 +729,7 @@ export function importFromApp(file, onDone) {
     if (parsed.error === 'format') { toast(t('This looks like a {0} export, but we couldn’t read it. Nothing was imported.', parsed.app)); return }
     // Our own routines file that does not read: say which routine and exercise, import nothing.
     if (parsed.error === 'routines') { toast(t('Nothing was imported. {0}', parsed.detail)); return }
+    if (parsed.error === 'json') { toast(t('That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.')); return }
     if (parsed.error === 'opengym') { toast(t('That’s an openGym backup or plan file. Use Import backup, or import it on the Plan screen.')); return }
     if (parsed.error) { toast(t("We don't recognise that file's columns. Check the docs for supported apps.")); return }
     if (parsed.kind === 'bodyweight' ? !parsed.bodyweight.length && !parsed.measurements?.length : !parsed.workouts.length && !parsed.routines?.routines?.length) {

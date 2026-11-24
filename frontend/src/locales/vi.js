@@ -1010,6 +1010,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'Không có trong thư viện nên được thêm thành bài tập riêng của bạn',
   'Nothing new to import': 'Không có dữ liệu mới để nhập',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "Tệp này không phải JSON hợp lệ. Hãy tìm dấu ngoặc kép bị thiếu hoặc dấu phẩy thừa. Không nhập được gì.",
   "Nothing was imported. {0}": "Không nhập được gì. {0}",
   "Put them on their days": "Xếp vào đúng ngày",
   "Replaces only the days named in the file.": "Chỉ thay những ngày có ghi trong tệp.",

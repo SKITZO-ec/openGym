@@ -854,6 +854,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'غير موجودة في المكتبة، لذا أُضيفت كتمارين خاصة بك',
   'Nothing new to import': 'لا يوجد شيء جديد لاستيراده',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "هذا الملف ليس JSON صالحًا. ابحث عن علامة اقتباس ناقصة أو فاصلة زائدة. لم يُستورد شيء.",
   "Nothing was imported. {0}": "لم يُستورد شيء. {0}",
   "Put them on their days": "ضعها في أيامها",
   "Replaces only the days named in the file.": "يستبدل فقط الأيام المذكورة في الملف.",

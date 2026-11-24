@@ -966,6 +966,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'Nincsenek a könyvtárban, ezért saját gyakorlatként kerülnek be',
   'Nothing new to import': 'Nincs új importálnivaló',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "A fájl nem érvényes JSON. Keress hiányzó idézőjelet vagy fölösleges vesszőt. Semmi sem lett importálva.",
   "Nothing was imported. {0}": "Semmi sem lett importálva. {0}",
   "Put them on their days": "Tedd őket a napjukra",
   "Replaces only the days named in the file.": "Csak a fájlban megnevezett napokat cseréli le.",

@@ -68,6 +68,15 @@ data instead of a rule, say so in the `why`.
 - When several exercises stall at once and `health` or effort trends show fatigue, propose a
   lighter week rather than adding volume.
 
+## Hard rules the app checks
+
+The app refuses a plan that breaks these, so follow them exactly:
+
+- The first two exercises done for reps in every routine are its main lifts. Each main lift has
+  5 to 15 reps (per side for per-side exercises) and progression `double`, `triple`, `steady`
+  or `linear`. Put warm-up or activation work after them, or make it timed.
+- No exercise done for reps has fewer than 5 reps, `repsMin` included.
+
 ## Sources
 
 1. Pelland J, Remmert J, Robinson Z, Hinson S, Zourdos M (2024). The resistance training dose-response: meta-regressions exploring the effects of weekly volume and frequency on muscle hypertrophy and strength gain. SportRxiv preprint 460. https://sportrxiv.org/index.php/server/preprint/view/460

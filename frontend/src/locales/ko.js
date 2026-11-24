@@ -963,6 +963,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': '라이브러리에 없어서 내 운동으로 추가됨',
   'Nothing new to import': '가져올 새 항목이 없습니다',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "올바른 JSON 파일이 아닙니다. 빠진 따옴표나 남는 쉼표가 있는지 확인하세요. 가져온 항목이 없습니다.",
   "Nothing was imported. {0}": "가져온 항목이 없습니다. {0}",
   "Put them on their days": "지정된 요일에 배치",
   "Replaces only the days named in the file.": "파일에 적힌 요일만 바꿉니다.",

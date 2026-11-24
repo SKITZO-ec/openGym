@@ -1011,6 +1011,7 @@ export default {
   "Not in the library, so they’re added as your own exercises": "Nėra bibliotekoje, todėl pridedami kaip jūsų pratimai",
   "Nothing new to import": "Nėra naujo, ką importuoti",
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "Failas nėra tinkamas JSON. Ieškokite trūkstamos kabutės arba perteklinio kablelio. Nieko neimportuota.",
   "Nothing was imported. {0}": "Nieko neimportuota. {0}",
   "Put them on their days": "Sudėti į jų dienas",
   "Replaces only the days named in the file.": "Pakeičia tik faile nurodytas dienas.",

@@ -289,6 +289,10 @@ export const exerciseNameSearchText = ex => {
 
 // Called by i18n.js's setLang once the locale pack has been loaded — kept here rather than
 // exported as setLang because loading packs requires import.meta.glob, which is Vite-only.
+/** The current language's exercise names ({ exId: name }), or null in English. Read by the routines
+ * import, so a file written in the app's language finds the catalogue's own exercises. */
+export const loadedExerciseNames = () => exerciseNames
+
 // `dict`, `instr` and `exerciseNames` may be null to reset to their English fallbacks.
 export function _setLangState(newLang, newDict, newInstr, newExerciseNames, showEn = true, enOnlyFlag = false) {
   const was = lang

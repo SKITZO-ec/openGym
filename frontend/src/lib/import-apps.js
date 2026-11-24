@@ -19,6 +19,7 @@ import { LIFTOSAUR_EXERCISES } from './liftosaur-exercises.js'
 import { NOTE_MAX } from './history.js'
 import { pickFor, nameKey } from './import-choices.js'
 import { POLICIES_FOR } from './progression.js'
+import { loadedExerciseNames } from './i18n-core.js'
 
 const LB_TO_KG = 0.45359237
 const p2 = n => String(n).padStart(2, '0')
@@ -488,6 +489,17 @@ const plainWord = v => str(v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 const dayOf = v => (Number.isInteger(v) && v >= 0 && v <= 6 ? v : typeof v === 'string' && plainWord(v) in DAY_NAMES ? DAY_NAMES[plainWord(v)] : undefined)
 const intIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi
 
+// A name in the app's language ("press de banca con barra") is the catalogue's own translated name,
+// which the English matcher cannot read. Look it up in the loaded name pack and hand the matcher
+// the exercise's English name instead; anything else goes to the matcher as written.
+function translatedNameLookup() {
+  const pack = loadedExerciseNames()
+  if (!pack) return () => ''
+  const index = new Map()
+  for (const [id, n] of Object.entries(pack)) if (EXIDX[id] && !index.has(plainWord(n))) index.set(plainWord(n), id)
+  return name => { const id = index.get(plainWord(name)); return id ? EXIDX[id].n : '' }
+}
+
 class RoutinesFileError extends Error {}
 
 function routinesExercise(e, where, R) {
@@ -524,7 +536,7 @@ function routinesExercise(e, where, R) {
 
 export function parseOpenGymRoutines(o, { customEx = [], matches } = {}) {
   const list = Array.isArray(o.routines) ? o.routines : Array.isArray(o.sessions) ? o.sessions : null
-  const R = routineResolver(OPENGYM_ROUTINES, customEx, () => '', matches)
+  const R = routineResolver(OPENGYM_ROUTINES, customEx, translatedNameLookup(), matches)
   try {
     if (!list || !list.length) throw new RoutinesFileError('the file has no routines')
     if (list.length > ROUTINES_MAX) throw new RoutinesFileError(`the file has ${list.length} routines; the most is ${ROUTINES_MAX}`)
@@ -710,7 +722,9 @@ export function parseImportFile(text, opts = {}) {
 
 function parseJson(s, opts) {
   let o
-  try { o = JSON.parse(s) } catch { return { error: 'unrecognised' } }
+  // Text that opens like JSON but does not parse is a broken file, most often a trailing comma
+  // in one written by hand or by an AI: say that, not that its columns are unknown.
+  try { o = JSON.parse(s) } catch (e) { return { error: 'json', detail: String(e?.message || '') } }
   if (isLiftosaurJson(o)) return parseLiftosaurJson(o, opts)
   if (Array.isArray(o)) {
     if (!o.length) return { error: 'empty' }

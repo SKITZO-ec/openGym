@@ -963,6 +963,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': '不在动作库中，所以已添加为你的自定义动作',
   'Nothing new to import': '没有新内容可导入',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "这个文件不是有效的 JSON。请检查是否缺少引号或多了逗号。没有导入任何内容。",
   "Nothing was imported. {0}": "没有导入任何内容。{0}",
   "Put them on their days": "排到各自的日子",
   "Replaces only the days named in the file.": "只替换文件中指定的日子。",

@@ -963,6 +963,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': 'Kütüphanede yoklar, o yüzden kendi egzersizlerin olarak eklendiler',
   'Nothing new to import': 'İçe aktarılacak yeni bir şey yok',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "Bu dosya geçerli bir JSON değil. Eksik bir tırnak ya da fazla bir virgül arayın. Hiçbir şey içe aktarılmadı.",
   "Nothing was imported. {0}": "Hiçbir şey içe aktarılmadı. {0}",
   "Put them on their days": "Kendi günlerine koy",
   "Replaces only the days named in the file.": "Yalnızca dosyada adı geçen günleri değiştirir.",

@@ -955,6 +955,7 @@ export default {
   'Not in the library, so they’re added as your own exercises': '不在動作庫中，所以已新增為你的自訂動作',
   'Nothing new to import': '沒有可匯入的新資料',
   // --- import: our own routines file ---
+  "That file isn’t valid JSON. Look for a missing quote or an extra comma. Nothing was imported.": "這個檔案不是有效的 JSON。請檢查是否少了引號或多了逗號。沒有匯入任何內容。",
   "Nothing was imported. {0}": "沒有匯入任何內容。{0}",
   "Put them on their days": "排到各自的日子",
   "Replaces only the days named in the file.": "只會取代檔案中指定的日子。",
