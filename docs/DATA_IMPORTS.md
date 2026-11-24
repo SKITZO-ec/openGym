@@ -165,8 +165,57 @@ An export always contains every routine. To share only some of them, import the 
 demo keeps everything in your browser; nothing is uploaded. The same trick works for building a plan
 on a computer and then importing it into the phone app.
 
-Writing a plan file by hand is possible but fiddly, because the exercise ids have to match the
-library.
+Writing a plan file by hand is fiddly, because the exercise ids have to match the library. To
+write routines yourself, or have an AI write them, use [your own routines file](#your-own-routines-json)
+instead: it names exercises the way people do.
+
+## Your own routines (JSON)
+
+A small JSON file that adds several routines at once, with exercises by **name**. Write it by hand
+or ask any AI for it in this format. Import it under **Settings → Data & backup → Import from
+another app**, or with **Import a plan file** on the Plan screen.
+
+```json
+{
+  "opengym_routines": 1,
+  "routines": [
+    {
+      "name": "Torso A",
+      "day": "lunes",
+      "exercises": [
+        { "name": "Barbell Bench Press", "sets": 4, "reps": 6, "rest": 180, "prog": "linear" },
+        { "name": "Barbell Bent Over Row", "sets": 4, "reps": "8-10" },
+        { "name": "Plank", "sets": 3, "sec": 40 }
+      ]
+    }
+  ]
+}
+```
+
+A full four-day example is in [examples/rutinas-ejemplo.json](examples/rutinas-ejemplo.json).
+
+| Field | Required | What it does |
+| --- | --- | --- |
+| `opengym_routines` | yes | `1`; tells openGym what the file is |
+| `routines[].name` | yes | the routine's name |
+| `routines[].day` | no | `lunes` … `domingo`, `monday` … `sunday`, or `0` (Sunday) to `6` |
+| `exercises[].name` or `exercises[].id` | one of them | the exercise; a name is matched to the library like the other imports, an id must exist |
+| `exercises[].reps` or `exercises[].sec` | one of them | reps as a number (`6`) or a range (`"8-10"`), or seconds for a hold |
+| `exercises[].sets` | no | 1 to 20, default 3 |
+| `exercises[].rest` | no | seconds between sets, 0 to 600 |
+| `exercises[].prog` | no | the progression rule (`linear`, `double`, `triple`, …); a rep range with none gets `double` |
+| `exercises[].note` | no | a cue shown under the exercise during the workout |
+
+- A name the library doesn't know becomes one of your own exercises, and the summary lists it,
+  so you can pick the right one under **Check and choose** before you import. Nothing is dropped.
+- There are no weights. The progression rule sets them from your first session.
+- If any routine names a day, the summary offers **Put them on their days**. It's off by default
+  and replaces only the days the file names; the rest of your week stays as it is.
+- A mistake in the file (no reps, an unknown id, a day that isn't a day) refuses the whole file
+  and says which routine and exercise, so nothing is half imported. Importing the same file
+  twice adds nothing the second time.
+- A routine file from the [routine library](ROUTINES_LIBRARY.md) (`routines/**/*.json`) imports the
+  same way.
 
 ## Backups
 

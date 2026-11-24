@@ -965,6 +965,12 @@ export default {
   '{0} days already have data here and will be left alone.': '{0} napnak már van itt adata, ezek érintetlenek maradnak.',
   'Not in the library, so they’re added as your own exercises': 'Nincsenek a könyvtárban, ezért saját gyakorlatként kerülnek be',
   'Nothing new to import': 'Nincs új importálnivaló',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Semmi sem lett importálva. {0}",
+  "Put them on their days": "Tedd őket a napjukra",
+  "Replaces only the days named in the file.": "Csak a fájlban megnevezett napokat cseréli le.",
+  "{0} day scheduled": "{0} nap beütemezve",
+  "{0} days scheduled": "{0} nap beütemezve",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "A választás a gyakorlat másik neveként megmarad, így a következő import is megtalálja.",
   "All dates": "Minden dátum",

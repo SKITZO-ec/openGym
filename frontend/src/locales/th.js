@@ -965,6 +965,12 @@ export default {
   '{0} days already have data here and will be left alone.': '{0} วันมีข้อมูลอยู่แล้ว จะไม่ถูกเปลี่ยนแปลง',
   'Not in the library, so they’re added as your own exercises': 'ไม่มีในคลังท่า จึงเพิ่มเป็นท่าของคุณเอง',
   'Nothing new to import': 'ไม่มีอะไรใหม่ให้นำเข้า',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "ไม่ได้นำเข้าอะไรเลย {0}",
+  "Put them on their days": "จัดลงในวันของแต่ละรายการ",
+  "Replaces only the days named in the file.": "แทนที่เฉพาะวันที่ระบุในไฟล์",
+  "{0} day scheduled": "จัดตาราง {0} วัน",
+  "{0} days scheduled": "จัดตาราง {0} วัน",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "ตัวเลือกของคุณจะถูกจำเป็นอีกชื่อหนึ่งของท่านั้น การนำเข้าครั้งหน้าจึงหาเจอเหมือนกัน",
   "All dates": "ทุกวันที่",

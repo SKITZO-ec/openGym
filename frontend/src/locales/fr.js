@@ -962,6 +962,12 @@ export default {
   '{0} days already have data here and will be left alone.': '{0} jours ont déjà des données ici et ne seront pas touchés.',
   'Not in the library, so they’re added as your own exercises': 'Absents de la bibliothèque, donc ajoutés comme tes exercices',
   'Nothing new to import': 'Rien de nouveau à importer',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Rien n’a été importé. {0}",
+  "Put them on their days": "Les placer sur leurs jours",
+  "Replaces only the days named in the file.": "Remplace seulement les jours nommés dans le fichier.",
+  "{0} day scheduled": "{0} jour planifié",
+  "{0} days scheduled": "{0} jours planifiés",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "Un choix est retenu comme autre nom de l’exercice, donc le prochain import le retrouve aussi.",
   "All dates": "Toutes les dates",

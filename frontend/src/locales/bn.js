@@ -1048,6 +1048,12 @@ export default {
   '{0} days already have data here and will be left alone.': '{0} দিনের ডেটা ইতিমধ্যে এখানে আছে, সেগুলো যেমন আছে থাকবে।',
   'Not in the library, so they’re added as your own exercises': 'লাইব্রেরিতে নেই, তাই আপনার নিজের ব্যায়াম হিসেবে যোগ হয়েছে',
   'Nothing new to import': 'ইমপোর্ট করার মতো নতুন কিছু নেই',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "কিছুই ইমপোর্ট হয়নি। {0}",
+  "Put them on their days": "এগুলো তাদের দিনে রাখুন",
+  "Replaces only the days named in the file.": "শুধু ফাইলে উল্লেখ করা দিনগুলো বদলায়।",
+  "{0} day scheduled": "{0} দিন নির্ধারিত",
+  "{0} days scheduled": "{0} দিন নির্ধারিত",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "আপনার বাছাই ব্যায়ামটির আরেকটি নাম হিসেবে মনে রাখা হয়, তাই পরের ইমপোর্টও সেটা খুঁজে পাবে।",
   "All dates": "সব তারিখ",

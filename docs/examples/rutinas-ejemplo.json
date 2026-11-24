@@ -1,0 +1,42 @@
+{
+  "opengym_routines": 1,
+  "routines": [
+    {
+      "name": "Torso A",
+      "day": "lunes",
+      "exercises": [
+        { "name": "Barbell Bench Press", "sets": 4, "reps": 6, "rest": 180, "prog": "linear", "note": "Escápulas atrás y abajo, barra a mitad del pecho." },
+        { "name": "Barbell Bent Over Row", "sets": 4, "reps": "8-10", "rest": 150 },
+        { "name": "Dumbbell Lateral Raise", "sets": 3, "reps": "12-15", "rest": 90 },
+        { "name": "Plank", "sets": 3, "sec": 40, "rest": 60 }
+      ]
+    },
+    {
+      "name": "Pierna A",
+      "day": "martes",
+      "exercises": [
+        { "name": "Barbell Squat", "sets": 4, "reps": 5, "rest": 180, "prog": "linear" },
+        { "name": "Romanian Deadlift", "sets": 3, "reps": "8-10", "rest": 150 },
+        { "name": "Leg Press", "sets": 3, "reps": "10-12", "rest": 120 }
+      ]
+    },
+    {
+      "name": "Torso B",
+      "day": "jueves",
+      "exercises": [
+        { "name": "Lat Pulldown", "sets": 4, "reps": "8-10", "rest": 150 },
+        { "name": "Dumbbell Bench Press", "sets": 4, "reps": "8-10", "rest": 150 },
+        { "name": "Dumbbell Lateral Raise", "sets": 3, "reps": "12-15", "rest": 90 }
+      ]
+    },
+    {
+      "name": "Pierna B",
+      "day": "viernes",
+      "exercises": [
+        { "name": "Leg Press", "sets": 4, "reps": "8-12", "rest": 150 },
+        { "name": "Romanian Deadlift", "sets": 4, "reps": "6-8", "rest": 180 },
+        { "name": "Plank", "sets": 3, "sec": 45, "rest": 60 }
+      ]
+    }
+  ]
+}

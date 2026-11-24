@@ -982,6 +982,12 @@ export default {
   '{0} days already have data here and will be left alone.': '{0} dagar har redan data här och lämnas orörda.',
   'Not in the library, so they’re added as your own exercises': 'Finns inte i biblioteket, så de läggs till som egna övningar',
   'Nothing new to import': 'Inget nytt att importera',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Inget importerades. {0}",
+  "Put them on their days": "Lägg dem på sina dagar",
+  "Replaces only the days named in the file.": "Ersätter bara de dagar som filen nämner.",
+  "{0} day scheduled": "{0} dag schemalagd",
+  "{0} days scheduled": "{0} dagar schemalagda",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "Ett val sparas som ett annat namn på övningen, så nästa import hittar den också.",
   "All dates": "Alla datum",

@@ -962,6 +962,12 @@ export default {
   '{0} days already have data here and will be left alone.': '{0}일은 이미 데이터가 있어 그대로 둡니다.',
   'Not in the library, so they’re added as your own exercises': '라이브러리에 없어서 내 운동으로 추가됨',
   'Nothing new to import': '가져올 새 항목이 없습니다',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "가져온 항목이 없습니다. {0}",
+  "Put them on their days": "지정된 요일에 배치",
+  "Replaces only the days named in the file.": "파일에 적힌 요일만 바꿉니다.",
+  "{0} day scheduled": "{0}일 예약됨",
+  "{0} days scheduled": "{0}일 예약됨",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "선택은 그 운동의 다른 이름으로 기억되어 다음 가져오기에서도 찾아요.",
   "All dates": "모든 날짜",

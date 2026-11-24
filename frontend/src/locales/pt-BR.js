@@ -1102,6 +1102,12 @@ export const PT_BR_OVERRIDES = {
   'The file mixes kg and lb, so each set is converted to {0}.': 'O arquivo mistura kg e lb, então cada série é convertida para {0}.',
   '{0} days already have data here and will be left alone.': '{0} dias já têm dados aqui e não serão alterados.',
   'Not in the library, so they’re added as your own exercises': 'Não estão na biblioteca, então foram adicionados como exercícios próprios',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Nada foi importado. {0}",
+  "Put them on their days": "Colocar nos dias delas",
+  "Replaces only the days named in the file.": "Substitui só os dias citados no arquivo.",
+  "{0} day scheduled": "{0} dia agendado",
+  "{0} days scheduled": "{0} dias agendados",
   'Could not read that file': 'Não foi possível ler esse arquivo',
   'We don\'t recognise that file\'s columns. Check the docs for supported apps.': 'Não reconhecemos as colunas desse arquivo. Confira a documentação dos apps compatíveis.',
   'That file is empty': 'Esse arquivo está vazio',

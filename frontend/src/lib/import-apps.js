@@ -740,8 +740,12 @@ const routinesOnly = r => ({
  * Add imported routines to state. A routine an earlier import of the same plan already added is
  * left as it is (the user may have changed it since); custom exercises are shared by name with
  * the ones already here, as mergeImport does for history.
+ *
+ * With `schedule`, a routine that names its weekday (our own routines file) goes on that day,
+ * replacing only that day: the rest of the week is the user's and stays as it was. A routine
+ * skipped as already imported schedules nothing.
  */
-export function mergeImportedRoutines(S, parsed) {
+export function mergeImportedRoutines(S, parsed, { schedule = false } = {}) {
   S.customEx = S.customEx || []
   S.routines = S.routines || []
   const key = n => String(n || '').toLowerCase().replace(/\s+/g, ' ').trim()
@@ -751,14 +755,20 @@ export function mergeImportedRoutines(S, parsed) {
     if (same) exIdMap[c.id] = same.id
     else if (!S.customEx.some(x => x?.id === c.id)) S.customEx.push(c)
   }
-  let added = 0, skipped = 0
+  let added = 0, skipped = 0, scheduled = 0
   for (const r of parsed?.routines || []) {
     if (S.routines.some(x => x?.importKey === r.importKey)) { skipped++; continue }
-    S.routines.push({ id: uid(), name: r.name, emoji: r.emoji || 'figureStrength', importKey: r.importKey,
+    const id = uid()
+    S.routines.push({ id, name: r.name, emoji: r.emoji || 'figureStrength', importKey: r.importKey,
       ex: r.ex.map(e => ({ ...e, id: exIdMap[e.id] || e.id })) })
     added++
+    if (schedule && Number.isInteger(r.day)) {
+      S.week = S.week || {}
+      S.week[r.day] = [id]
+      scheduled++
+    }
   }
-  return { added, skipped }
+  return { added, skipped, scheduled }
 }
 
 /** How many of the file's routines are not in state yet (the summary's "new"). */

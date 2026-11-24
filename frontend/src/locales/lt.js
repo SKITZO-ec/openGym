@@ -1010,6 +1010,12 @@ export default {
   "{0} days already have data here and will be left alone.": { one: "Dienų, kurioms duomenys jau įrašyti: {0}. Jų duomenys nebus keičiami.", few: "Dienų, kurioms duomenys jau įrašyti: {0}. Jų duomenys nebus keičiami.", many: "Dienų, kurioms duomenys jau įrašyti: {0}. Jų duomenys nebus keičiami.", other: "Dienų, kurioms duomenys jau įrašyti: {0}. Jų duomenys nebus keičiami." },
   "Not in the library, so they’re added as your own exercises": "Nėra bibliotekoje, todėl pridedami kaip jūsų pratimai",
   "Nothing new to import": "Nėra naujo, ką importuoti",
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Nieko neimportuota. {0}",
+  "Put them on their days": "Sudėti į jų dienas",
+  "Replaces only the days named in the file.": "Pakeičia tik faile nurodytas dienas.",
+  "{0} day scheduled": "Suplanuota {0} diena",
+  "{0} days scheduled": "Suplanuota dienų: {0}",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "Pasirinkimas įsimenamas kaip kitas pratimo pavadinimas, tad kitas importas jį irgi ras.",
   "All dates": "Visos datos",

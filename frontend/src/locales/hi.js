@@ -962,6 +962,12 @@ export default {
   '{0} days already have data here and will be left alone.': '{0} दिनों में पहले से डेटा है, वे अछूते रहेंगे।',
   'Not in the library, so they’re added as your own exercises': 'लाइब्रेरी में नहीं हैं, इसलिए आपके अपने व्यायाम के रूप में जोड़े गए',
   'Nothing new to import': 'आयात करने को कुछ नया नहीं',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "कुछ भी इम्पोर्ट नहीं हुआ। {0}",
+  "Put them on their days": "इन्हें इनके दिनों पर रखें",
+  "Replaces only the days named in the file.": "सिर्फ़ फ़ाइल में दिए गए दिन बदलते हैं।",
+  "{0} day scheduled": "{0} दिन तय हुआ",
+  "{0} days scheduled": "{0} दिन तय हुए",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "आपकी पसंद उस एक्सरसाइज़ के दूसरे नाम के रूप में याद रहती है, ताकि अगला इंपोर्ट भी उसे पहचान ले।",
   "All dates": "सभी तारीखें",

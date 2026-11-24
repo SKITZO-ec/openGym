@@ -790,6 +790,12 @@ export default {
   '{0} days already have data here and will be left alone.': 'У {0} днів уже є дані, їх не буде змінено.',
   'Not in the library, so they’re added as your own exercises': 'Немає в бібліотеці, тож додано як власні вправи',
   'Nothing new to import': 'Нема чого імпортувати',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Нічого не імпортовано. {0}",
+  "Put them on their days": "Поставити на їхні дні",
+  "Replaces only the days named in the file.": "Замінює лише дні, названі у файлі.",
+  "{0} day scheduled": "Заплановано {0} день",
+  "{0} days scheduled": { one: "Заплановано {0} день", few: "Заплановано {0} дні", many: "Заплановано {0} днів", other: "Заплановано {0} дня" },
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "Вибір запам’ятовується як інша назва вправи, тож наступний імпорт теж її знайде.",
   "All dates": "Усі дати",

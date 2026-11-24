@@ -853,6 +853,12 @@ export default {
   '{0} days already have data here and will be left alone.': '{0} من الأيام تحتوي بالفعل على بيانات هنا وستُترك كما هي.',
   'Not in the library, so they’re added as your own exercises': 'غير موجودة في المكتبة، لذا أُضيفت كتمارين خاصة بك',
   'Nothing new to import': 'لا يوجد شيء جديد لاستيراده',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "لم يُستورد شيء. {0}",
+  "Put them on their days": "ضعها في أيامها",
+  "Replaces only the days named in the file.": "يستبدل فقط الأيام المذكورة في الملف.",
+  "{0} day scheduled": "تمت جدولة {0} يوم",
+  "{0} days scheduled": "تمت جدولة {0} أيام",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "يُحفظ اختيارك كاسم آخر للتمرين، فيجده الاستيراد القادم أيضًا.",
   "All dates": "كل التواريخ",

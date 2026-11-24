@@ -962,6 +962,12 @@ export default {
   '{0} days already have data here and will be left alone.': '{0} günde zaten veri var, bunlara dokunulmayacak.',
   'Not in the library, so they’re added as your own exercises': 'Kütüphanede yoklar, o yüzden kendi egzersizlerin olarak eklendiler',
   'Nothing new to import': 'İçe aktarılacak yeni bir şey yok',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Hiçbir şey içe aktarılmadı. {0}",
+  "Put them on their days": "Kendi günlerine koy",
+  "Replaces only the days named in the file.": "Yalnızca dosyada adı geçen günleri değiştirir.",
+  "{0} day scheduled": "{0} gün planlandı",
+  "{0} days scheduled": "{0} gün planlandı",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "Seçimin, egzersizin başka bir adı olarak hatırlanır; bir sonraki içe aktarma da onu bulur.",
   "All dates": "Tüm tarihler",

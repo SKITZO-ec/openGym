@@ -1009,6 +1009,12 @@ export default {
   '{0} days already have data here and will be left alone.': 'Dny, které tu už mají data, zůstanou beze změny: {0}.',
   'Not in the library, so they’re added as your own exercises': 'Nejsou v knihovně, proto se přidají jako vlastní cviky',
   'Nothing new to import': 'Nic nového k importu',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Nic se neimportovalo. {0}",
+  "Put them on their days": "Dát je na jejich dny",
+  "Replaces only the days named in the file.": "Nahradí jen dny uvedené v souboru.",
+  "{0} day scheduled": "Naplánován {0} den",
+  "{0} days scheduled": { one: "Naplánován {0} den", few: "Naplánovány {0} dny", other: "Naplánováno {0} dní" },
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "Volba se zapamatuje jako další název cviku, takže ho příští import najde taky.",
   "All dates": "Všechna data",

@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { parseImportFile, ROUTINES_MAX, OPENGYM_ROUTINES } from './import-apps.js'
+import { parseImportFile, mergeImportedRoutines, ROUTINES_MAX, OPENGYM_ROUTINES } from './import-apps.js'
 
 const read = o => parseImportFile(typeof o === 'string' ? o : JSON.stringify(o))
 const file = (exercises, extra = {}) => ({ opengym_routines: 1, routines: [{ name: 'Torso A', exercises, ...extra }] })
@@ -124,5 +124,51 @@ describe('openGym routines JSON', () => {
     const p = read(lib)
     expect(p.routines.routines).toHaveLength(lib.sessions.length)
     expect(p.routines.routines[0].ex.map(e => e.id)).toEqual(lib.sessions[0].exercises.map(e => e.id))
+  })
+})
+
+describe('merging routines with their days', () => {
+  const twoDays = () => read({ opengym_routines: 1, routines: [
+    { name: 'Torso', day: 1, exercises: [{ name: 'Barbell Bench Press', reps: 6 }] },
+    { name: 'Libre', exercises: [{ name: 'Barbell Squat', reps: 5 }] },
+  ] }).routines
+  const state = () => ({ routines: [{ id: 'old', name: 'Old', ex: [] }, { id: 'keep', name: 'Keep', ex: [] }], customEx: [], week: { 1: ['old'], 5: ['keep'] } })
+
+  it('schedule puts each new routine on its day and leaves other days alone', () => {
+    const S = state()
+    const res = mergeImportedRoutines(S, twoDays(), { schedule: true })
+    const torso = S.routines.find(r => r.name === 'Torso')
+    expect(res).toMatchObject({ added: 2, scheduled: 1 })
+    expect(S.week[1]).toEqual([torso.id])
+    expect(S.week[5]).toEqual(['keep'])
+  })
+
+  it('without schedule the week is untouched', () => {
+    const S = state()
+    const res = mergeImportedRoutines(S, twoDays())
+    expect(res.scheduled).toBe(0)
+    expect(S.week).toEqual({ 1: ['old'], 5: ['keep'] })
+  })
+
+  it('a second import adds nothing and schedules nothing', () => {
+    const S = state()
+    mergeImportedRoutines(S, twoDays(), { schedule: true })
+    const week = JSON.parse(JSON.stringify(S.week))
+    S.week[1] = ['old']
+    const res = mergeImportedRoutines(S, twoDays(), { schedule: true })
+    expect(res).toMatchObject({ added: 0, scheduled: 0 })
+    expect(S.week[1]).toEqual(['old'])
+    expect(week[1]).not.toEqual(['old'])
+  })
+})
+
+describe('the documented example', () => {
+  it('docs/examples/rutinas-ejemplo.json reads with every name found', () => {
+    const path = fileURLToPath(new URL('../../../docs/examples/rutinas-ejemplo.json', import.meta.url))
+    const p = read(readFileSync(path, 'utf8'))
+    expect(p.error).toBeUndefined()
+    expect(p.routines.routines).toHaveLength(4)
+    expect(p.routines.unmatchedNames).toEqual([])
+    expect(p.routines.routines.map(r => r.day)).toEqual([1, 2, 4, 5])
   })
 })

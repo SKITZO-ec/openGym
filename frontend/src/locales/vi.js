@@ -1009,6 +1009,12 @@ export default {
   '{0} days already have data here and will be left alone.': '{0} ngày đã có dữ liệu và sẽ được giữ nguyên.',
   'Not in the library, so they’re added as your own exercises': 'Không có trong thư viện nên được thêm thành bài tập riêng của bạn',
   'Nothing new to import': 'Không có dữ liệu mới để nhập',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Không nhập được gì. {0}",
+  "Put them on their days": "Xếp vào đúng ngày",
+  "Replaces only the days named in the file.": "Chỉ thay những ngày có ghi trong tệp.",
+  "{0} day scheduled": "Đã lên lịch {0} ngày",
+  "{0} days scheduled": "Đã lên lịch {0} ngày",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "Lựa chọn của bạn được nhớ như một tên khác của bài tập, nên lần nhập sau cũng tìm thấy.",
   "All dates": "Mọi ngày",

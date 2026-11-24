@@ -962,6 +962,12 @@ export default {
   '{0} days already have data here and will be left alone.': '有 {0} 天已存在数据，将保持不变。',
   'Not in the library, so they’re added as your own exercises': '不在动作库中，所以已添加为你的自定义动作',
   'Nothing new to import': '没有新内容可导入',
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "没有导入任何内容。{0}",
+  "Put them on their days": "排到各自的日子",
+  "Replaces only the days named in the file.": "只替换文件中指定的日子。",
+  "{0} day scheduled": "已安排 {0} 天",
+  "{0} days scheduled": "已安排 {0} 天",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "你的选择会被记成该动作的另一个名字，下次导入也能认出来。",
   "All dates": "全部日期",

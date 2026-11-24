@@ -66,7 +66,7 @@ import { isGymSplit, brandAt, withExGym, currentGymId, cleanBrand, BRAND_MAX, pl
 import { exerciseMuscleSnapshot, loadOfWorkouts, MUSCLES, MUSCLE_NAME, muscleWeightsOf, muscleGroupsOf, hasExplicitMuscleMetadata, inMuscleOrder, canonicalMuscle, MUSCLE_MODEL } from './lib/muscles.js'
 import { mergeImport, importHasWeighIn } from './lib/import-csv.js'
 import { addWeighIn, editWeighIn, removeWeighIn, restoreWeighIn, readingsOf, readingTime, allReadings, defaultTimeFor, cleanTime, timeOf, dailyModeOf, DEFAULT_TIME } from './lib/weigh-ins.js'
-import { parseImportFile, mergeImportedRoutines, freshRoutines } from './lib/import-apps.js'
+import { parseImportFile, mergeImportedRoutines, freshRoutines, OPENGYM_ROUTINES } from './lib/import-apps.js'
 import { importHevyData, parseHevyAccount, HevyApiError, HEVY_DEV_SETTINGS, mergeHevyRoutines, hevySummaryCounts } from './lib/import-hevy.js'
 import { aliasMatches, choiceOpts, combineNames, rememberPicks } from './lib/import-choices.js'
 import ImportChoices, { freshChoices, choicesChanged } from './components/ImportChoices.jsx'
@@ -605,17 +605,22 @@ function ImportSummary({ parsed: initial, text, close }) {
   const fresh = (isBW ? parsed.bodyweight.length + checkIns.length : parsed.workouts.length) - have + newPlans + newActs
   const hasWorkouts = isBW || parsed.workouts.length > 0
   const unmatched = [...new Set([...(isBW ? [] : parsed.unmatchedNames), ...(plans?.unmatchedNames || [])])].sort()
+  // Our own routines file can name each routine's weekday; putting them there is opt-in and only
+  // replaces the days it names (lib/import-apps.js mergeImportedRoutines).
+  const hasDays = plans?.source === OPENGYM_ROUTINES && plans.routines.some(r => Number.isInteger(r.day))
+  const [schedule, setSchedule] = useState(false)
 
   const doImport = () => {
     let res, planRes
     update(s => {
       res = mergeImport(s, parsed)
-      if (plans) planRes = mergeImportedRoutines(s, plans)
+      if (plans) planRes = mergeImportedRoutines(s, plans, { schedule: hasDays && schedule })
       rememberPicks(s, choices.picks)
     })
     close()
     const measured = res.measurements ? tn('{0} measurement check-in imported', '{0} measurement check-ins imported', res.measurements) : ''
-    const routinesLine = planRes?.added ? tn('{0} routine imported', '{0} routines imported', planRes.added) : ''
+    const routinesLine = [planRes?.added ? tn('{0} routine imported', '{0} routines imported', planRes.added) : '',
+      planRes?.scheduled ? tn('{0} day scheduled', '{0} days scheduled', planRes.scheduled) : ''].filter(Boolean).join(' · ')
     // Runs and matches (lib/activities.js): the export's workouts, or sessions that were only sport.
     const sportLine = res.activities ? tn('{0} activity imported', '{0} activities imported', res.activities) : ''
     toast(isBW
@@ -682,6 +687,13 @@ function ImportSummary({ parsed: initial, text, close }) {
       </div>
     </>}
     {!isBW && <ImportChoicesFor parsed={parsed} plans={plans} bounds={initial} choices={choices} setChoices={setChoices} st={st} />}
+    {hasDays && <div className="row between" style={{ padding: '10px 2px', borderTop: '1px solid var(--sep)', borderBottom: '1px solid var(--sep)', gap: 12, marginBottom: 12 }}>
+      <div>
+        <div className="tt" style={{ fontSize: 'var(--fs-subhead)' }}>{t('Put them on their days')}</div>
+        <div className="small dim">{t('Replaces only the days named in the file.')}</div>
+      </div>
+      <Switch checked={schedule} onChange={setSchedule} />
+    </div>}
 
     <Button variant="primary" onClick={doImport} disabled={!fresh}>
       {fresh ? t('Import') : t('Nothing new to import')}
@@ -715,6 +727,8 @@ export function importFromApp(file, onDone) {
     if (parsed.error === 'empty') { toast(t('That file is empty')); return }
     // It looks like that app's export but does not read as one: say so rather than guess.
     if (parsed.error === 'format') { toast(t('This looks like a {0} export, but we couldn’t read it. Nothing was imported.', parsed.app)); return }
+    // Our own routines file that does not read: say which routine and exercise, import nothing.
+    if (parsed.error === 'routines') { toast(t('Nothing was imported. {0}', parsed.detail)); return }
     if (parsed.error === 'opengym') { toast(t('That’s an openGym backup or plan file. Use Import backup, or import it on the Plan screen.')); return }
     if (parsed.error) { toast(t("We don't recognise that file's columns. Check the docs for supported apps.")); return }
     if (parsed.kind === 'bodyweight' ? !parsed.bodyweight.length && !parsed.measurements?.length : !parsed.workouts.length && !parsed.routines?.routines?.length) {
@@ -3324,6 +3338,10 @@ export async function exportProgrammeFile(id) {
 export const printPlanSheet = ({ routineId, name } = {}) =>
   ui().openSheet(close => <PrintPlanSheet routineId={routineId} name={name} close={close} />)
 export const printWholePlan = () => printPlanSheet()
+const isRoutinesText = text => {
+  try { const o = JSON.parse(String(text).replace(/^\uFEFF/, '')); return !!o && typeof o === 'object' && (!!o.opengym_routines || (typeof o.title === 'string' && Array.isArray(o.sessions))) }
+  catch { return false }
+}
 // A picked plan file → the import sheet, or a toast saying why not.
 export function importPlanFile(f, onRead) {
   if (!f) return
@@ -3331,7 +3349,12 @@ export function importPlanFile(f, onRead) {
   rd.onload = () => {
     try { const bundle = parsePlan(rd.result, S().unit || 'kg'); onRead?.(); planImportSheet(bundle) }
     // parsePlan's own refusal is written for people; anything else is not shown raw.
-    catch (e) { toast(e?.code === 'not-plan' ? t('Import failed: {0}', e.message) : t('Couldn’t read that file.')) }
+    catch (e) {
+      // A routines file (ours or the library's) is not a plan file, but it is a plan: send it to
+      // the import that reads it rather than refusing it here.
+      if (e?.code === 'not-plan' && isRoutinesText(rd.result)) { importFromApp(f, onRead); return }
+      toast(e?.code === 'not-plan' ? t('Import failed: {0}', e.message) : t('Couldn’t read that file.'))
+    }
   }
   rd.readAsText(f)
 }

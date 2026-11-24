@@ -1045,6 +1045,12 @@ export default {
   "{0} days already have data here and will be left alone.": "{0} dage har allerede data her og bliver ladt i fred.",
   "Not in the library, so they’re added as your own exercises": "Ikke i biblioteket, så de tilføjes som dine egne øvelser",
   "Nothing new to import": "Intet nyt at importere",
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Intet blev importeret. {0}",
+  "Put them on their days": "Sæt dem på deres dage",
+  "Replaces only the days named in the file.": "Erstatter kun de dage, filen nævner.",
+  "{0} day scheduled": "{0} dag planlagt",
+  "{0} days scheduled": "{0} dage planlagt",
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "Et valg huskes som et andet navn for øvelsen, så næste import også finder den.",
   "All dates": "Alle datoer",
   "Becomes {0}": "Bliver til {0}",

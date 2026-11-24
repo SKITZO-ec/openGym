@@ -1049,6 +1049,12 @@ export default {
   "{0} days already have data here and will be left alone.": "{0} hari sudah ada datanya di sini dan akan dibiarkan saja.",
   "Not in the library, so they’re added as your own exercises": "Tidak ada di katalog, jadi ditambahkan sebagai latihan kustommu",
   "Nothing new to import": "Tidak ada hal baru untuk diimpor",
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "Tidak ada yang diimpor. {0}",
+  "Put them on their days": "Taruh di harinya masing-masing",
+  "Replaces only the days named in the file.": "Hanya mengganti hari yang disebut di file.",
+  "{0} day scheduled": "{0} hari dijadwalkan",
+  "{0} days scheduled": "{0} hari dijadwalkan",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "Pilihanmu diingat sebagai nama lain latihan itu, jadi impor berikutnya juga menemukannya.",
   "All dates": "Semua tanggal",

@@ -834,6 +834,12 @@ export default {
   "{0} days already have data here and will be left alone.": "{0} روز از قبل داده دارند و بدون تغییر باقی می‌مانند.",
   "Not in the library, so they’re added as your own exercises": "در کتابخانه نیست، بنابراین آنها به عنوان تمرین‌های خودتان اضافه می‌شوند",
   "Nothing new to import": "چیز جدیدی برای وارد کردن نیست",
+  // --- import: our own routines file ---
+  "Nothing was imported. {0}": "چیزی وارد نشد. {0}",
+  "Put them on their days": "در روزهای خودشان بگذار",
+  "Replaces only the days named in the file.": "فقط روزهایی که در فایل آمده جایگزین می‌شوند.",
+  "{0} day scheduled": "{0} روز برنامه‌ریزی شد",
+  "{0} days scheduled": "{0} روز برنامه‌ریزی شد",
   // --- import: check and choose (#931, #849) ---
   "A pick is remembered as another name of that exercise, so the next import finds it too.": "انتخابت به‌عنوان نام دیگری از آن حرکت به خاطر سپرده می‌شود تا وارد کردن بعدی هم آن را پیدا کند.",
   "All dates": "همه تاریخ‌ها",
