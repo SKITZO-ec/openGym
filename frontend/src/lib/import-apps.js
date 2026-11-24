@@ -18,6 +18,7 @@ import { uid } from './format.js'
 import { LIFTOSAUR_EXERCISES } from './liftosaur-exercises.js'
 import { NOTE_MAX } from './history.js'
 import { pickFor, nameKey } from './import-choices.js'
+import { POLICIES_FOR } from './progression.js'
 
 const LB_TO_KG = 0.45359237
 const p2 = n => String(n).padStart(2, '0')
@@ -465,6 +466,86 @@ function parseLiftoffRoutines(presets, { customEx = [], matches } = {}) {
   return R.finish(LIFTOFF, routines, { skippedLines: skipped })
 }
 
+/* ------------------------------------------------------- openGym routines -- */
+// Our own routines file, for plans written by hand or by an AI: exercises by name (or id), several
+// routines at once, an optional weekday each. The names go through the same resolver as the other
+// apps' plans, so a name it cannot place becomes a custom exercise on the review screen instead of
+// vanishing. A routine library file (routines/**/*.json, `title` + `sessions`) reads the same way.
+// No weights: the engine sets them from the first session, as it does for a new Coach plan.
+// Anything malformed refuses the whole file, saying which routine and exercise, so nothing is
+// half imported.
+export const OPENGYM_ROUTINES = 'openGym routines (JSON)'
+export const ROUTINES_MAX = 20
+
+const isRoutinesFile = o => isObj(o) && (o.opengym_routines || (typeof o.title === 'string' && Array.isArray(o.sessions)))
+
+// Weekdays as getDay() numbers. Accents and case do not matter: "Miércoles" and "miercoles" agree.
+const DAY_NAMES = {
+  domingo: 0, lunes: 1, martes: 2, miercoles: 3, jueves: 4, viernes: 5, sabado: 6,
+  sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6,
+}
+const plainWord = v => str(v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+const dayOf = v => (Number.isInteger(v) && v >= 0 && v <= 6 ? v : typeof v === 'string' && plainWord(v) in DAY_NAMES ? DAY_NAMES[plainWord(v)] : undefined)
+const intIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi
+
+class RoutinesFileError extends Error {}
+
+function routinesExercise(e, where, R) {
+  const bad = why => { throw new RoutinesFileError(`${where}: ${why}`) }
+  if (!isObj(e)) bad('is not an object')
+  let id
+  if (str(e.id)) {
+    id = canonicalExId(str(e.id))
+    if (!EXIDX[id]) bad(`there is no exercise with id "${str(e.id)}" in the library`)
+  } else if (str(e.name)) id = R.resolve(e.name)
+  else bad('needs a name or an id')
+  const cfg = { id, sets: 3 }
+  if (e.sets != null) { if (!intIn(e.sets, 1, 20)) bad('sets must be a whole number from 1 to 20'); cfg.sets = e.sets }
+  if (e.sec != null) {
+    if (!intIn(e.sec, 1, 3600)) bad('sec must be a whole number of seconds from 1 to 3600')
+    Object.assign(cfg, { mode: 'time', sec: e.sec })
+  } else if (e.reps != null) {
+    const range = typeof e.reps === 'string' && /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(e.reps)
+    if (range) {
+      const lo = +range[1], hi = +range[2]
+      if (!(lo >= 1 && lo < hi && hi <= 100)) bad('a rep range goes from low to high, like 8-10')
+      Object.assign(cfg, { mode: 'reps', repsMin: lo, reps: hi })
+    } else if (intIn(e.reps, 1, 100)) Object.assign(cfg, { mode: 'reps', reps: e.reps })
+    else bad('reps must be a number or a range like 8-10')
+  } else bad('needs reps or sec')
+  if (e.prog != null) {
+    if (!POLICIES_FOR[cfg.mode].includes(e.prog)) bad(`prog "${str(e.prog)}" does not fit; use one of ${POLICIES_FOR[cfg.mode].join(', ')}`)
+    cfg.prog = e.prog
+  } else if (cfg.repsMin != null) cfg.prog = 'double'
+  if (e.rest != null) { if (!intIn(e.rest, 0, 600)) bad('rest must be seconds from 0 to 600'); cfg.restSec = e.rest }
+  if (str(e.note)) cfg.note = str(e.note).slice(0, NOTE_MAX)
+  return cfg
+}
+
+export function parseOpenGymRoutines(o, { customEx = [], matches } = {}) {
+  const list = Array.isArray(o.routines) ? o.routines : Array.isArray(o.sessions) ? o.sessions : null
+  const R = routineResolver(OPENGYM_ROUTINES, customEx, () => '', matches)
+  try {
+    if (!list || !list.length) throw new RoutinesFileError('the file has no routines')
+    if (list.length > ROUTINES_MAX) throw new RoutinesFileError(`the file has ${list.length} routines; the most is ${ROUTINES_MAX}`)
+    const routines = list.map((r, i) => {
+      const name = isObj(r) ? str(r.name).slice(0, 80) : ''
+      const label = name ? `Routine "${name}"` : `Routine ${i + 1}`
+      if (!name) throw new RoutinesFileError(`${label} needs a name`)
+      const items = Array.isArray(r.exercises) ? r.exercises : []
+      if (!items.length) throw new RoutinesFileError(`${label} has no exercises`)
+      const day = r.day == null ? undefined : dayOf(r.day)
+      if (r.day != null && day === undefined) throw new RoutinesFileError(`${label}: day "${str(r.day)}" is not a weekday (lunes to domingo, monday to sunday, or 0 to 6)`)
+      const ex = items.map((e, k) => routinesExercise(e, `${label}, exercise ${k + 1}`, R))
+      return { importKey: 'json|' + name.toLowerCase(), name, emoji: 'figureStrength', ...(day !== undefined ? { day } : {}), ex }
+    })
+    return routinesOnly(R.finish(OPENGYM_ROUTINES, routines))
+  } catch (err) {
+    if (err instanceof RoutinesFileError) return { error: 'routines', detail: err.message }
+    throw err
+  }
+}
+
 /* ------------------------------------------------------------- StrongLifts -- */
 // StrongLifts 5×5 (Settings → Export, support.stronglifts.com/article/131-export): one row per
 // exercise, its sets in "Set N (Reps)" / "Set N (KG|LB)" column pairs. Header as read by LiftLog's
@@ -641,6 +722,7 @@ function parseJson(s, opts) {
     const presets = [...o.presetsWithoutFolder, ...o.folders.flatMap(f => (Array.isArray(f?.presets) ? f.presets : []))].filter(isLiftoffPreset)
     return routinesOnly(parseLiftoffRoutines(presets, opts))
   }
+  if (isRoutinesFile(o)) return parseOpenGymRoutines(o, opts)
   if (isObj(o) && (o.opengym_plan || (Array.isArray(o.workouts) && Array.isArray(o.routines)))) return { error: 'opengym' }
   return { error: 'unrecognised' }
 }
